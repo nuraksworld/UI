@@ -77,7 +77,7 @@ export default function ManageBookings() {
   ];
 
   return (
-    <DashboardLayout>
+    <DashboardLayout showSidebar={false}>
       <DashboardHeader label={`My Bookings (${user?.phone || ""})`} />
 
       <div style={{ padding: "10px 16px" }}>

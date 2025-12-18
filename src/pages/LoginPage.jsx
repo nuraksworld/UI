@@ -89,7 +89,7 @@ const LoginPage = () => {
       }}
     >
       {contextHolder}
-      <Card title="EasyBus Login" style={{ width: 360 }}>
+      <Card title="Book My Seat Login" style={{ width: 360 }}>
         <Space direction="vertical" style={{ width: "100%" }}>
           {step === "phone" && (
             <>

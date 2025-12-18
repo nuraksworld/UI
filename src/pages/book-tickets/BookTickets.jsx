@@ -29,13 +29,13 @@ const BookTickets = () => {
     }
   }, [navigate]);
 
-  // ✅ When a booking is made, Trips can call this to switch tabs automatically
   const handleBookingComplete = () => {
     setActiveTab("myBookings");
   };
 
   return (
-    <DashboardLayout>
+    // ✅ hide sidebar for user booking flow
+    <DashboardLayout showSidebar={false}>
       <DashboardHeader
         label={
           user
@@ -51,13 +51,13 @@ const BookTickets = () => {
           {
             key: "book",
             label: "Book Tickets",
-            // ✅ Pass callback to trigger tab change after booking
-            children: <Trips user={user} onBookingComplete={handleBookingComplete} />,
+            children: (
+              <Trips user={user} onBookingComplete={handleBookingComplete} />
+            ),
           },
           {
             key: "myBookings",
             label: "My Bookings",
-            // ✅ Pass user info to filter bookings by phone
             children: <ManageBookings user={user} />,
           },
         ]}

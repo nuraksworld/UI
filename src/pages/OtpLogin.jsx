@@ -23,7 +23,7 @@ export default function OtpLogin() {
         messageApi.success("OTP sent successfully");
         setStep("otp");
       }
-    } catch (err) {
+    } catch {
       messageApi.error("Failed to send OTP");
     } finally {
       setLoading(false);
@@ -53,14 +53,17 @@ export default function OtpLogin() {
     if (!name) return messageApi.error("Please enter your name");
     setLoading(true);
     try {
-      const res = await axios.post(`${API_BASE}/user/complete-profile`, { phone, name });
+      const res = await axios.post(`${API_BASE}/user/complete-profile`, {
+        phone,
+        name,
+      });
       if (res.data.token) {
         localStorage.setItem("easybus_token", res.data.token);
         localStorage.setItem("easybus_user", JSON.stringify(res.data.user));
         messageApi.success("Account created successfully!");
         navigate("/book-tickets");
       }
-    } catch (err) {
+    } catch {
       messageApi.error("Failed to create account");
     } finally {
       setLoading(false);
@@ -68,21 +71,51 @@ export default function OtpLogin() {
   }
 
   return (
-    <div className="login-wrapper" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
+    <div
+    style={{
+      minHeight: "100vh",
+      width: "100%",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#b7dcff",
+      backgroundImage:
+        "radial-gradient(circle at 20% 10%, #8fc5ff 0%, transparent 35%), radial-gradient(circle at 80% 30%, #a7d4ff 0%, transparent 40%), linear-gradient(135deg, #7fbfff 0%, #cfe6ff 55%, #f2f9ff 100%)",
+      // Hard override if any global css forces white
+      backgroundRepeat: "no-repeat",
+    }}
+  >
       {contextHolder}
-      <Card title="EasyBus Login" style={{ width: 360 }}>
+
+      <Card
+        title="EasyBus Login"
+        style={{
+          width: 360,
+          borderRadius: 14,
+          boxShadow: "0 14px 40px rgba(0, 70, 140, 0.25)",
+        }}
+      >
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           {step === "phone" && (
             <>
-              <Input placeholder="Phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <Input
+                placeholder="Phone number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
               <Button type="primary" block onClick={sendOtp} loading={loading}>
                 Send OTP
               </Button>
             </>
           )}
+
           {step === "otp" && (
             <>
-              <Input placeholder="Enter OTP" value={otp} onChange={(e) => setOtp(e.target.value)} />
+              <Input
+                placeholder="Enter OTP"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+              />
               <Button type="primary" block onClick={verifyOtp} loading={loading}>
                 Verify OTP
               </Button>
@@ -91,9 +124,14 @@ export default function OtpLogin() {
               </Button>
             </>
           )}
+
           {step === "name" && (
             <>
-              <Input placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} />
+              <Input
+                placeholder="Enter your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
               <Button type="primary" block onClick={saveName} loading={loading}>
                 Save & Continue
               </Button>
